@@ -2,7 +2,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 class gui{
@@ -56,9 +58,44 @@ class gui{
         ArrayList<String> feedback = new ArrayList<>();
         int score = 0;
         score += checkUniqueChars(password, feedback);
+        checkForBirthday(password, feedback);
         feedback.add("You scored: "+score);
         String[] returnFeedback = new String[feedback.size()];
         return feedback.toArray(returnFeedback);
+    }
+
+    private static void checkForBirthday(String password, ArrayList<String> feedback) {
+        ArrayList<String> possibleDates = new ArrayList<>();
+        StringBuilder date = new StringBuilder();
+        for(char c : password.toCharArray()) {
+            if(charIsNum(c)) {
+                if(date.length() < 5) {
+                    date.append(c);
+                }
+            }
+            else {
+                if(date.length() == 2 || date.length() == 4) {
+                    possibleDates.add(date.toString());
+                }
+                date.delete(0,date.length());
+                if(possibleDates.size() > 3) {
+                    break;
+                }
+            }
+        }
+        if(date.length() == 2 || date.length() == 4) {
+            possibleDates.add(date.toString());
+        }
+        if (possibleDates.size() == 1 && possibleDates.get(0).length() == 4) {
+            int year = Integer.parseInt(possibleDates.get(0));
+            LocalDate today = LocalDate.now();
+            LocalDate oldestDate = LocalDate.now().minusYears(122);//the oldest person alive was 122 years old. A birthday year older than this is impossible.
+            LocalDate canidate = LocalDate.ofYearDay(year,1);
+            if(canidate.isBefore(today) && canidate.isAfter(oldestDate)) {
+                feedback.add("!Warning! It is risky to use your actual birthday in your password. If your birthday is known, it can make your password easier to guess. If your birth year is "+year+" consider changing your password!");
+            }
+        }
+
     }
 
     private static int checkUniqueChars(String password, ArrayList<String> feedback) {
