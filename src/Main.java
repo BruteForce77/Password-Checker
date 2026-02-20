@@ -20,7 +20,7 @@ class gui{
         populateFrame(frame);
         frame.setVisible(true);
         ArrayList<String> tempArr = new ArrayList<>(370200);
-        Scanner txtReader = new Scanner(new File("src/dict.txt"));
+        Scanner txtReader = new Scanner(new File("src/empty.txt"));
         while (txtReader.hasNextLine()) {
             tempArr.add(txtReader.nextLine());
         }
