@@ -2,18 +2,29 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Scanner;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 class gui{
-    public static void main(String args[]){
+
+    public static TreeSet<String> dictionary;
+
+    public static void main(String args[]) throws FileNotFoundException {
         JFrame frame = makeFrame();
         populateFrame(frame);
         frame.setVisible(true);
-        TreeSet<String> dictionary;
+        ArrayList<String> tempArr = new ArrayList<>(370200);
+        Scanner txtReader = new Scanner(new File("src/dict.txt"));
+        while (txtReader.hasNextLine()) {
+            tempArr.add(txtReader.nextLine());
+        }
+        dictionary = new TreeSet<>(tempArr);
     }
 
     private static void populateFrame(JFrame frame) {
@@ -61,6 +72,7 @@ class gui{
         int score = 0;
         score += checkUniqueChars(password, feedback);
         checkForBirthday(password, feedback);
+        score += checkForWord(password, feedback);
         feedback.add("You scored: "+score);
         String[] returnFeedback = new String[feedback.size()];
         return feedback.toArray(returnFeedback);
@@ -200,6 +212,36 @@ class gui{
         return scoreModifier;
     }
 
+    public static int checkForWord(String password, ArrayList<String> feedback) {
+        password = password.toLowerCase();
+        ArrayList<String> possibleWords = new ArrayList<>();
+        int start = 0;
+        boolean allChars = false;
+        for(int i = 0; i < password.length(); i++ ) {
+            if (charIsLetter(password.charAt(i))) {
+                if(!allChars) {
+                    start = i;
+                    allChars = true;
+                }
+            }
+            else {
+                possibleWords.add(password.substring(start,i));
+                allChars = false;
+            }
+        }
+        if (allChars) {
+            possibleWords.add(password.substring(start,password.length()));
+        }
+        for (String word : possibleWords) {
+            if (word.length() > password.length()/2 && dictionary.contains(word)) {
+                int percentage = (int)(((double)word.length()/(double)password.length())*100.0);
+                feedback.add(percentage + "% of your password is the word \""+word+"\" this is really easy to guess compared to a string of random characters.");
+                return -5;
+            }
+        }
+        return 0;
+    }
+
     /**
      * Verifies if a character is a number 0-9.
      * @param c the character being analyzed
@@ -207,5 +249,15 @@ class gui{
      */
     private static boolean charIsNum(char c) {
         return c >= 48 && c <= 57;
+    }
+
+
+    /**
+     * Verifies if a character is a letter A-z. Both lowercase and capital letters will return true.
+     * @param c the character being analyzed
+     * @return if the character is a letter A-z
+     */
+    private static boolean charIsLetter(char c) {
+        return (c >= 97 && c <= 122) || (c >= 65 && c <= 90);
     }
 }
