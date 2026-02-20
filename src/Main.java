@@ -199,9 +199,9 @@ class gui{
         else {
             feedback.add("Password lacks an special character.");
         }
-        if(uniqueChars.length() < 6) {
+        if(uniqueChars.length() < password.length()/10) {
             feedback.add("Password uses the same characters repeatedly.");
-            scoreModifier -= (8-uniqueChars.length());
+            scoreModifier -= 2;
         }
         else {
             if(hasUpper && hasLower && hasSpecial && hasNum && uniqueChars.length() > 9) {
@@ -230,7 +230,7 @@ class gui{
             }
         }
         if (allChars) {
-            possibleWords.add(password.substring(start,password.length()));
+            possibleWords.add(password.substring(start));
         }
         for (String word : possibleWords) {
             if (word.length() > password.length()/2 && dictionary.contains(word)) {
