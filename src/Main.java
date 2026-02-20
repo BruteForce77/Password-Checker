@@ -251,6 +251,16 @@ class gui{
         for (String word : possibleWords) {
             if (word.length() > password.length()/2 && dictionary.contains(word)) {
                 int percentage = (int)(((double)word.length()/(double)password.length())*100.0);
+                if(word.equals("password")) {
+                    if(password.length() == word.length()) {
+                        feedback.add("Your password is the word \""+word+"\". Really!?");
+                        return -10;
+                    }
+                    else {
+                        feedback.add(percentage + "% of your password is the word \""+word+"\". Really!?");
+                        return -9;
+                    }
+                }
                 feedback.add(percentage + "% of your password is the word \""+word+"\" this is really easy to guess compared to a string of random characters.");
                 return -5;
             }
