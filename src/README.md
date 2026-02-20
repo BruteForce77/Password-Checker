@@ -6,7 +6,8 @@ I was able to run this program in the IntelliJ IDEA (Community Edition) on a Win
 
 Rest assured this program will not steal your passwords, it's not even connected to the internet.
 
-The dictionary I use comes from the english-words repository on github. (https://github.com/dwyl/english-words.git)
+The dictionary I use comes from the english-words repository on github. (https://github.com/dwyl/english-words.git) 
+I am not attempting to copyright or claim their work as my own.
 
 ## Ethical Considerations
 
