@@ -74,7 +74,7 @@ class gui{
                 }
             }
             else {
-                if(date.length() == 2 || date.length() == 4) {
+                if(date.length() == 1 || date.length() == 2 || date.length() == 4) {
                     possibleDates.add(date.toString());
                 }
                 date.delete(0,date.length());
@@ -83,17 +83,39 @@ class gui{
                 }
             }
         }
-        if(date.length() == 2 || date.length() == 4) {
+        if(date.length() == 1 || date.length() == 2 || date.length() == 4) {
             possibleDates.add(date.toString());
         }
         if (possibleDates.size() == 1 && possibleDates.get(0).length() == 4) {
             int year = Integer.parseInt(possibleDates.get(0));
             LocalDate today = LocalDate.now();
-            LocalDate oldestDate = LocalDate.now().minusYears(122);//the oldest person alive was 122 years old. A birthday year older than this is impossible.
-            LocalDate canidate = LocalDate.ofYearDay(year,1);
-            if(canidate.isBefore(today) && canidate.isAfter(oldestDate)) {
+            LocalDate oldestDate = LocalDate.now().minusYears(99);
+            LocalDate candidate = LocalDate.ofYearDay(year,1);
+            if(candidate.isBefore(today) && candidate.isAfter(oldestDate)) {
                 feedback.add("!Warning! It is risky to use your actual birthday in your password. If your birthday is known, it can make your password easier to guess. If your birth year is "+year+" consider changing your password!");
             }
+        }
+        if(possibleDates.size() == 3 && possibleDates.get(0).length() <= 2 && possibleDates.get(1).length() <= 2 && possibleDates.get(2).length() > 1) {
+            LocalDate today = LocalDate.now();
+            int possibleMonth = Integer.parseInt(possibleDates.get(0));
+            int possibleDay = Integer.parseInt(possibleDates.get(1));
+            int possibleYear = Integer.parseInt(possibleDates.get(2));
+            if (possibleMonth > 12) {
+                return;
+            }
+            if (possibleDay > 31) {
+                return;
+            }
+            if (possibleDates.get(2).length() < 3) {
+                if(possibleYear > (today.getYear() % 100)) { //cut the 100s place off
+                    possibleYear = (((today.getYear() - 100) / 100) * 100) + possibleYear;
+                }
+            }
+            else {
+                possibleYear = ((today.getYear() / 100) * 100) + possibleYear;
+            }
+            LocalDate candidate = LocalDate.of(possibleYear, possibleMonth, possibleDay);
+            feedback.add("!Warning! It is risky to use your actual birthday in your password. If your birthday is known, it can make your password easier to guess. If your birth date is "+candidate.getMonthValue()+"/"+candidate.getDayOfMonth()+"/"+candidate.getYear()+" consider changing your password!");
         }
 
     }
