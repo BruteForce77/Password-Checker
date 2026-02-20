@@ -84,7 +84,7 @@ class gui{
         if (password.length() > 8) {
             scoreModifier += (int)Math.ceil(Math.log(password.length()));
         }
-        else if (password.length() > 5) {
+        else if (password.length() < 5) {
             feedback.add("Password is very short");
             scoreModifier -= 1;
         }
