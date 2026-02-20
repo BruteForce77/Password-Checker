@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Locale;
 import java.util.Scanner;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -20,7 +19,7 @@ class gui{
         populateFrame(frame);
         frame.setVisible(true);
         ArrayList<String> tempArr = new ArrayList<>(370200);
-        Scanner txtReader = new Scanner(new File("src/empty.txt"));
+        Scanner txtReader = new Scanner(new File("src/words_alpha.txt"));
         while (txtReader.hasNextLine()) {
             tempArr.add(txtReader.nextLine());
         }
