@@ -70,12 +70,28 @@ class gui{
     private static String[] checkPassword(String password) {
         ArrayList<String> feedback = new ArrayList<>();
         int score = 0;
+        score = checkLength(password, feedback);
         score += checkUniqueChars(password, feedback);
         checkForBirthday(password, feedback);
         score += checkForWord(password, feedback);
         feedback.add("You scored: "+score);
         String[] returnFeedback = new String[feedback.size()];
         return feedback.toArray(returnFeedback);
+    }
+
+    private static int checkLength(String password, ArrayList<String> feedback) {
+        int scoreModifier = 0;
+        if (password.length() > 8) {
+            scoreModifier += (int)Math.ceil(Math.log(password.length()));
+        }
+        else if (password.length() > 5) {
+            feedback.add("Password is very short");
+            scoreModifier -= 1;
+        }
+        else {
+            feedback.add("Password is short");
+        }
+        return scoreModifier;
     }
 
     private static void checkForBirthday(String password, ArrayList<String> feedback) {
