@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 class gui{
@@ -12,6 +13,7 @@ class gui{
         JFrame frame = makeFrame();
         populateFrame(frame);
         frame.setVisible(true);
+        TreeSet<String> dictionary;
     }
 
     private static void populateFrame(JFrame frame) {
